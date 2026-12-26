@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#f4fafb">
+<title>Studio style - Digital Twin</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="dept.css">
+<link rel="stylesheet" href="mobile.css">
+<script src="viewer.js"></script>
+</head>
+<body class="dept blue">
+<canvas id="view"></canvas>
+<img id="frozen" alt="" hidden>
+<div id="markers"></div>
+
+<header id="bar">
+    <a class="brand" href="blue.html" title="Back to the main home window"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7M6 10v10h4v-6h4v6h4V10"/></svg><b>Home</b></a>
+    <div id="heading">
+        <h1 id="title">Digital Twin Tour</h1>
+        <p id="now">Overview</p>
+    </div>
+    <nav>
+        <button type="button" id="interactive">Immersive Interactive Tour</button>
+        <button type="button" id="play">Immersive Auto Tour</button>
+        <div class="menu">
+            <button type="button" class="opener" id="viewMenu">View</button>
+            <div class="drop" hidden>
+                <button type="button" id="viewTop">Top</button>
+                <button type="button" id="viewFront">Front</button>
+                <button type="button" id="viewSide">Side</button>
+                <button type="button" id="home">Reset</button>
+                <button type="button" id="saveView" title="Reset will come back to this view">Set Reset view</button>
+            </div>
+        </div>
+        <div class="menu">
+            <button type="button" class="opener" id="navMenu">Navigation</button>
+            <div class="drop" hidden>
+                <button type="button" id="toolPan">Pan</button>
+                <button type="button" id="toolZoom">Zoom</button>
+                <button type="button" id="navOrbit">Orbit</button>
+                <button type="button" id="navTurn">360&#176; view</button>
+                <label class="pace">Speed <input class="speed" type="range" min="0.05" max="1.5" step="0.05" value="0.3"></label>
+            </div>
+        </div>
+        <div class="measureTool">
+            <button type="button" id="measureBtn">Measurement</button>
+            <button type="button" id="measureClear" hidden>Clear</button>
+        </div>
+        <div class="menu">
+            <button type="button" class="opener" id="audioMenu">Audio</button>
+            <div class="drop" hidden>
+                <button type="button" id="addSound">+ Add audio</button>
+                <button type="button" id="sound">Sound on</button>
+                <button type="button" id="musicBtn">Music: Off</button>
+                <ul id="soundList"></ul>
+            </div>
+        </div>
+        <div class="menu">
+            <button type="button" class="opener" id="moreMenu">More</button>
+            <div class="drop" hidden>
+                <a class="dash" href="blue.html">Dashboard</a>
+                <button type="button" id="edit">Setup</button>
+                <button type="button" class="openModel">Open scan</button>
+                <button type="button" id="quality">Quality</button>
+                <button type="button" id="full">Full screen</button>
+                <button type="button" class="vrButton" disabled>VR headset not found</button>
+            </div>
+        </div>
+        <div class="menu">
+            <button type="button" class="opener" id="helpMenu">Help</button>
+            <div class="drop" hidden>
+                <button type="button" id="aboutBtn">About</button>
+                <button type="button" id="helpBtn">How to use</button>
+            </div>
+        </div>
+        <button type="button" id="panelToggle" aria-label="Show or hide the locations" title="Show or hide the locations">Locations</button>
+    </nav>
+</header>
+<p id="measureValue"></p>
+
+<!-- the view cube: drag it to look around, click a face to go that way -->
+<div id="viewCube" role="group" aria-label="View cube" hidden>
+    <div class="cube">
+        <button type="button" class="face front" data-turn="0" title="Go towards Front">Front</button>
+        <button type="button" class="face right" data-turn="-90" title="Go towards Right">Right</button>
+        <button type="button" class="face back" data-turn="180" title="Go towards Back">Back</button>
+        <button type="button" class="face left" data-turn="90" title="Go towards Left">Left</button>
+        <div class="face top">
+            <button type="button" data-turn="0" data-up="1" title="Look up">Top</button>
+            <span class="corner bl" role="button" tabindex="0" data-turn="135" aria-label="Go towards Back left" title="Go towards Back left"></span>
+            <span class="corner br" role="button" tabindex="0" data-turn="-135" aria-label="Go towards Back right" title="Go towards Back right"></span>
+            <span class="corner fl" role="button" tabindex="0" data-turn="45" aria-label="Go towards Front left" title="Go towards Front left"></span>
+            <span class="corner fr" role="button" tabindex="0" data-turn="-45" aria-label="Go towards Front right" title="Go towards Front right"></span>
+        </div>
+    </div>
+</div>
+
+<!-- a photo of the place you are going to, while the view changes behind it -->
+<div id="travel" aria-live="polite">
+    <figure>
+        <div class="frame" id="travelFrame"><img id="travelPhoto" alt=""></div>
+        <figcaption id="travelName"></figcaption>
+    </figure>
+</div>
+
+<!-- along the bottom: 360, sound, the direction arrows and orbit -->
+<div id="dock" role="group" aria-label="Look and move" hidden>
+    <button type="button" class="act" id="rotate" title="One full turn in a popup">360&#176;</button>
+    <button type="button" class="act" id="dockSound">Sound off</button>
+    <div id="pad" role="group" aria-label="Directions">
+        <button type="button" id="dir0" aria-label="Front, 0 degrees" title="Front"><i></i><b>0&#176;</b></button>
+        <button type="button" id="dir270" aria-label="Left, 270 degrees" title="Left"><i></i><b>270&#176;</b></button>
+        <button type="button" id="dir90" aria-label="Right, 90 degrees" title="Right"><i></i><b>90&#176;</b></button>
+        <button type="button" id="dir180" aria-label="Back, 180 degrees" title="Back"><i></i><b>180&#176;</b></button>
+    </div>
+    <button type="button" class="act" id="toolOrbit">Orbit / Rotate</button>
+</div>
+
+<div id="picker" role="group" aria-label="Interactive tour" hidden>
+    <span id="pickerText">Choose where to start</span>
+    <div id="pickerList"></div>
+    <button type="button" id="pickerClose" aria-label="End the interactive tour" title="End the interactive tour">&#10005;</button>
+</div>
+
+<!-- the extra controls of the tool in use, just above the bottom buttons -->
+<div id="extras">
+    <label id="sliceRow" hidden>Cut away <input id="slice" type="range" min="0.05" max="1" step="0.01"></label>
+    <div id="panPad" hidden><button id="panLeft" aria-label="Pan left">&#8592;</button><button id="panUp" aria-label="Pan up">&#8593;</button><button id="panDown" aria-label="Pan down">&#8595;</button><button id="panRight" aria-label="Pan right">&#8594;</button></div>
+    <div id="zoomPad" hidden><button id="zoomOut" aria-label="Zoom out">&#8722;</button><button id="zoomIn" aria-label="Zoom in">+</button></div>
+    <p id="toolHint"></p>
+</div>
+
+<svg id="measures" aria-hidden="true"></svg>
+
+<!-- which way you are moving: up means forward -->
+<div id="headingName" aria-live="polite"></div>
+<div id="heading3d" aria-hidden="true">
+    <svg viewBox="0 0 100 100">
+        <circle class="orbit" cx="50" cy="50" r="46"/>
+        <g class="moon"><circle cx="96" cy="50" r="5"/></g>
+        <path class="arrow" d="M50 18 72 46H59v34H41V46H28z"/>
+    </svg>
+</div>
+
+<canvas id="map" width="300" height="300" title="Temple from above: point at a number to choose"></canvas>
+<aside id="panel">
+    <section>
+        <h2>Locations</h2>
+        <ol id="list"></ol>
+    </section>
+</aside>
+<div id="caption" hidden>
+    <div><span id="captionText"></span><button id="watch" hidden>Watch video</button><button id="stopAudio" hidden>Stop audio</button></div>
+</div>
+<div id="spotShade" hidden></div>
+<div id="spot" role="dialog" aria-labelledby="spotName" hidden>
+    <div id="spotHead">
+        <strong id="spotName"></strong>
+        <span>Drag to look, scroll to move</span>
+        <label>Speed <input class="speed" type="range" min="0.05" max="1.5" step="0.05" value="0.3"></label>
+        <button type="button" id="spotSound">Stop audio</button>
+        <button type="button" id="spotTurn">Stop turning</button>
+        <button type="button" id="spotClose">&#10005; Close</button>
+    </div>
+    <div id="spotBody"><div id="sageBox"></div><div id="spotView"></div></div>
+</div>
+<input id="modelFile" type="file" accept=".sog,.ply" hidden>
+
+<div id="hint" hidden>Click the spot where the audio should be. Press Esc to cancel.</div>
+
+<form id="audioForm" hidden>
+    <h2>Add audio here</h2>
+    <label>Audio file <input id="soundFile" type="file" accept="audio/*" required></label>
+    <label>Name <input id="soundName" maxlength="60" placeholder="Uses the file name"></label>
+    <label class="check"><input id="soundAuto" type="checkbox"> Also play automatically when I walk close</label>
+    <button type="submit">Save</button>
+    <button type="button" id="soundCancel">Cancel</button>
+</form>
+
+<div id="video" hidden>
+    <video id="videoPlayer" controls playsinline></video>
+    <button id="closeVideo">Close video</button>
+</div>
+
+<div id="object" hidden>
+    <strong>360&#176; view</strong>
+    <span>Drag to turn it, scroll to zoom.</span>
+    <label>Cut size <input id="cut" type="range" min="0.2" max="4" step="0.05" value="0.8"></label>
+    <label>Speed <input class="speed" type="range" min="0.05" max="1.5" step="0.05" value="0.3"></label>
+    <button id="spin">Turn 360&#176;</button>
+    <button id="back">Back to tour</button>
+</div>
+<form id="setup" hidden>
+    <h2>Setup</h2>
+    <p>Move to a spot, then save it as a location.</p>
+    <label>Name <input id="name" maxlength="60" placeholder="Kitchen"></label>
+    <label>Description <input id="info" maxlength="300"></label>
+    <label>Audio <input id="file" type="file" accept="audio/*"></label>
+    <label>Photo (optional) <input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
+    <label>Video (optional) <input id="videoFile" type="file" accept="video/mp4,video/webm"></label>
+    <label>Trigger distance <input id="radius" type="range" min="0.3" max="4" step="0.1" value="1"><output id="radiusOut">1.0</output></label>
+    <button type="submit" id="save">Add location here</button>
+    <button type="button" id="setHome">Use as start view</button>
+    <button type="button" id="markTemple">Mark temple outline (for Front and Side)</button>
+    <label>Model up-side down? <button type="button" id="flip">Flip model</button></label>
+</form>
+
+<dialog id="about" aria-labelledby="aboutName">
+    <button type="button" class="shut" aria-label="Close">&#10005;</button>
+    <span class="brand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 1.5h2V4h-2zM9.5 4.5h5L15.3 7H8.7zM8 8h8l.8 3H7.2zM6.5 12h11l.8 3.2H5.7zM4.5 16.2h15V22H14v-3.5a2 2 0 0 0-4 0V22H4.5z"/></svg></span>
+    <h2 id="aboutName">HeritageTwin 360</h2>
+    <p class="by">HeritageTwin 360 by GeoCentroid</p>
+    <p class="kind">Immersive Digital Heritage Twin Platform</p>
+    <p>An Immersive Digital Twin Platform for Heritage Documentation, Conservation, Management and Virtual Exploration.</p>
+    <ul>
+        <li>Immersive 3D exploration of temples and heritage sites</li>
+        <li>Interactive navigation using 3D Gaussian Splatting</li>
+        <li>Virtual pilgrimage and digital tourism</li>
+        <li>Historical and cultural information through interactive hotspots</li>
+        <li>GIS-based spatial exploration</li>
+        <li>Digital documentation and heritage preservation</li>
+        <li>Future integration with AR/VR and heritage asset management</li>
+    </ul>
+    <p class="kind">Digital Heritage Twin and Conservation Management Platform</p>
+    <p class="law">&#169; 2026 GeoCentroid Private Limited. All rights reserved.</p>
+</dialog>
+
+<dialog id="help" aria-labelledby="helpName">
+    <button type="button" class="shut" aria-label="Close">&#10005;</button>
+    <h2 id="helpName">How to use</h2>
+    <ul>
+        <li><b>Look around:</b> drag the picture, or drag the cube at the top right.</li>
+        <li><b>Walk:</b> use the bottom arrows (0&#176; ahead, 90&#176; right, 180&#176; back, 270&#176; left), the arrow keys or scroll.</li>
+        <li><b>Orbit:</b> press Orbit, then the bottom arrows circle round what is in front of you.</li>
+        <li><b>Go to a place:</b> click its number on the picture or on the map.</li>
+        <li><b>Immersive Interactive Tour:</b> choose a number to start from.</li>
+        <li><b>Immersive Auto Tour:</b> visits every location in turn.</li>
+        <li><b>Top, Front, Side:</b> see the whole temple. Press Reset to come back.</li>
+        <li><b>Measurement:</b> choose Measure, then click two points.</li>
+        <li><b>Listen:</b> click a green audio point.</li>
+    </ul>
+    <p class="law">HeritageTwin 360 by GeoCentroid. &#169; 2026 GeoCentroid Private Limited.</p>
+</dialog>
+
+<div id="start">
+    <div class="card">
+        <span class="brand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 1.5h2V4h-2zM9.5 4.5h5L15.3 7H8.7zM8 8h8l.8 3H7.2zM6.5 12h11l.8 3.2H5.7zM4.5 16.2h15V22H14v-3.5a2 2 0 0 0-4 0V22H4.5z"/></svg></span>
+        <p class="eyebrow">HeritageTwin 360 by GeoCentroid</p>
+        <h2 id="startTitle">Digital Twin Tour</h2>
+        <ul class="tips">
+            <li><b>Look around</b>Drag the picture</li>
+            <li><b>Move</b>Scroll or arrow keys</li>
+            <li><b>Listen</b>Click an audio point</li>
+            <li><b>See closer</b>Double-click an object</li>
+        </ul>
+        <p id="status">Loading model…</p>
+        <progress id="loadBar" max="100" hidden></progress>
+        <button type="button" id="cancel" hidden>Cancel conversion</button>
+        <button id="go" disabled>Start tour</button>
+        <button type="button" class="vrButton" disabled>VR headset not found</button>
+        <select id="savedModels" aria-label="Saved temples" hidden></select>
+        <button type="button" class="openModel">Open SOG / PLY file</button>
+        <p id="credit"></p>
+        <p><a class="dash" href="blue.html">&#8592; Back to dashboard</a></p>
+        <p class="law">&#169; 2026 GeoCentroid Private Limited. All rights reserved.</p>
+    </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

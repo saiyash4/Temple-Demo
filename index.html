@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11151a">
+<title>GeoCentroid - HeritageTwin 360</title>
+<script src="viewer.js"></script>
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="dept.css">
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body class="dept home blue" data-tour="tour-blue.html">
+<svg hidden>
+    <symbol id="i-logo" viewBox="0 0 24 24"><path d="M12 1l10 5-10 5L2 6z" fill="#f1d9a0"/><path d="M2 9.500l10 5 10-5v3l-10 5-10-5z" fill="#d4a94e"/><path d="M2 15l10 5 10-5v3l-10 5-10-5z" fill="#9c7630"/></symbol>
+    <symbol id="i-temple" viewBox="0 0 24 24"><path d="M3 9l9-6 9 6M4 9h16M6 11v7M10 11v7M14 11v7M18 11v7M3 21h18M4 18h16"/></symbol>
+    <symbol id="i-frame" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+    <symbol id="i-pillar" viewBox="0 0 24 24"><path d="M4 4h16v3H4zM7 7v10M12 7v10M17 7v10M4 17h16v3H4z"/></symbol>
+    <symbol id="i-wall" viewBox="0 0 24 24"><path d="M7 6h10v4H7zM4 10h16v4H4zM2 14h20v5H2zM12 14v5M9 10v4M15 10v4"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2.500l8 4.500v10l-8 4.500-8-4.500V7zM4 7l8 4.500L20 7M12 11.500v10"/></symbol>
+</svg>
+
+<header>
+    <div class="logo"><svg><use href="#i-logo"/></svg><strong>GeoCentroid</strong></div>
+    <h1>HeritageTwin 360</h1>
+    <a class="btn gold" href="tour-blue.html"><svg><use href="#i-cube"/></svg>Immersive</a>
+    <button type="button" class="btn" id="big"><svg><use href="#i-frame"/></svg><span>Full screen</span></button>
+</header>
+
+<aside id="explorer">
+    <h2><svg><use href="#i-temple"/></svg>Site Explorer</h2>
+    <p class="siteName"></p>
+    <div id="places"></div>
+    <a class="more" href="tour-blue.html">+ Add location or open scan</a>
+</aside>
+
+<main>
+    <div class="screen" id="cover">
+        <img id="coverImage" alt="The temple in 3D" hidden>
+        <div id="pins"></div>
+        <div class="zoom">
+            <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+            <button type="button" id="zoomOut" aria-label="Zoom out">&#8722;</button>
+            <button type="button" id="zoomAll" aria-label="Show the whole picture">All</button>
+        </div>
+    </div>
+    <a class="btn gold enter" id="enter" href="tour-blue.html"><svg><use href="#i-cube"/></svg><span>Enter Immersive</span></a>
+    <div class="scenes" id="scenes"></div>
+</main>
+
+<aside id="info"></aside>
+
+<footer>&#169; 2026 GeoCentroid Private Limited. All rights reserved.</footer>
+
+<dialog id="editor">
+    <form id="editForm">
+        <h2>Site details</h2>
+        <label>Place <input name="place" maxlength="80" placeholder="Town, State"></label>
+        <label>Asset ID <input name="assetId" maxlength="40"></label>
+        <label>Capture date <input name="captured" type="date"></label>
+        <p id="saveError" role="alert"></p>
+        <div class="two"><button type="button" class="btn" id="editCancel">Cancel</button><button type="submit" class="btn gold">Save</button></div>
+    </form>
+</dialog>
+
+<script type="module" src="home.js"></script>
+<script>
+// the cover picture also sits behind the see-through panels
+const cover = document.getElementById('coverImage');
+const behind = () => { if (cover.getAttribute('src')) document.body.style.backgroundImage = `url("${cover.src}")`; };
+new MutationObserver(behind).observe(cover, { attributes: true, attributeFilter: ['src'] });
+behind();
+</script>
+</body>
+</html>

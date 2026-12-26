@@ -1,0 +1,177 @@
+{
+  "title": "Sample Apartment Tour",
+  "model": "assets/model/apartment.sog",
+  "rotation": [
+    0,
+    0,
+    180
+  ],
+  "credit": "Sample model: \"SA3D_R&D_XP47\" by Stephane Agullo (sa3d.fr), CC BY 4.0, superspl.at/view?id=cdcec084",
+  "welcomeAudio": "assets/audio/welcome.wav",
+  "home": {
+    "eye": [
+      4.3,
+      1.5,
+      -4.9
+    ],
+    "yaw": 0,
+    "pitch": 0
+  },
+  "locations": [
+    {
+      "name": "Courtyard garden",
+      "info": "Outdoor seating beside a wall of wisteria.",
+      "audio": "assets/audio/courtyard.wav",
+      "radius": 0.9,
+      "view": {
+        "eye": [
+          3,
+          1.5,
+          -5
+        ],
+        "yaw": 90,
+        "pitch": -5
+      }
+    },
+    {
+      "name": "Living room",
+      "info": "Open living and dining area with the kitchen behind.",
+      "audio": "assets/audio/living.wav",
+      "radius": 1.2,
+      "view": {
+        "eye": [
+          7,
+          1.5,
+          -4.5
+        ],
+        "yaw": -90,
+        "pitch": -5
+      }
+    },
+    {
+      "name": "Entrance hall",
+      "info": "The arched hallway leading to the front door.",
+      "audio": "assets/audio/hall.wav",
+      "radius": 1.2,
+      "view": {
+        "eye": [
+          10,
+          1.5,
+          -4.5
+        ],
+        "yaw": -90,
+        "pitch": -5
+      }
+    }
+  ],
+  "points": [
+    {
+      "name": "music",
+      "audio": "assets/audio/music.wav",
+      "pos": [
+        9.308736346890296,
+        2.427728572703555,
+        -8.040139912795116
+      ],
+      "auto": true
+    }
+  ],
+  "upright": true,
+  "box": {
+    "yaw": 92.29999237060574,
+    "a": [
+      -5.523135109107282,
+      -0.32666150786329523,
+      16.08787746551884
+    ],
+    "b": [
+      4.861753605272302,
+      -0.4111426655298117,
+      -8.973638757375829
+    ]
+  },
+  "cover": {
+    "model": "assets/model/apartment.sog",
+    "src": "assets/photo/apartment cover.jpg",
+    "width": 2400,
+    "cam": {
+      "matrix": [
+        0.8660253882408142,
+        -4.85091611324151e-9,
+        -0.5,
+        0,
+        -0.2795964479446411,
+        0.8290375471115112,
+        -0.4842752516269684,
+        0,
+        0.414518803358078,
+        0.5591928958892822,
+        0.7179675698280334,
+        0,
+        12.472200393676758,
+        10.392626762390137,
+        6.716394901275635,
+        1
+      ],
+      "flat": false,
+      "half": 0.41421356237309503,
+      "aspect": 1.6853932584269662
+    },
+    "pins": [
+      [
+        0.405,
+        0.481
+      ],
+      [
+        0.54,
+        0.582
+      ],
+      [
+        0.671,
+        0.659
+      ]
+    ]
+  },
+  "plan": {
+    "model": "assets/model/apartment.sog",
+    "src": "assets/photo/apartment plan.jpg",
+    "width": 1000,
+    "cam": {
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        2.220446049250313e-16,
+        -1,
+        0,
+        0,
+        1,
+        2.220446049250313e-16,
+        0,
+        6.052924633026123,
+        23.605112075805664,
+        -4.402116298675537,
+        1
+      ],
+      "flat": true,
+      "half": 4.18217097222805,
+      "aspect": 1.5649452269170578
+    },
+    "pins": [
+      [
+        0.267,
+        0.429
+      ],
+      [
+        0.572,
+        0.488
+      ],
+      [
+        0.802,
+        0.488
+      ]
+    ]
+  }
+}

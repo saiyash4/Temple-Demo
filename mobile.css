@@ -1,0 +1,57 @@
+/* phones: loaded after style.css and dept.css, so the desktop design stays as it is */
+#phoneMenu { display: none; }
+
+/* view only (opened from a phone or another computer): nothing that changes the tour */
+html.viewer #saveView, html.viewer #edit, html.viewer #setup, html.viewer .openModel, html.viewer #savedModels,
+html.viewer #cancel, html.viewer #addSound, html.viewer #list li button + button, html.viewer #soundList li button + button,
+html.viewer #info .edit, html.viewer .more { display: none !important; }
+
+/* a phone held upright, or on its side */
+@media (max-width: 700px), (max-height: 500px) {
+    /* one row: Home, Auto Tour, Locations, Menu. Menu opens the rest under it */
+    html body.dept:not(.home) header#bar { display: flex !important; flex-wrap: nowrap !important; align-items: flex-start !important; gap: 6px; min-height: 0 !important;
+        padding: calc(6px + env(safe-area-inset-top)) 6px 6px !important; margin: 0 !important; }
+    html body.dept:not(.home) header#bar a.brand { width: 44px !important; height: 44px; flex: none; justify-content: center; padding: 0 !important; margin: 0 !important; }
+    html body.dept:not(.home) header#bar a.brand b, html body.dept:not(.home) header#bar #heading { display: none !important; }
+    html body.dept:not(.home) header#bar nav { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; flex: 1; margin: 0 !important; width: auto !important; }
+    html body.dept:not(.home) header#bar nav > * { display: none !important; grid-column: auto !important; min-width: 0; }
+    html body.dept:not(.home) header#bar nav > #play { display: flex !important; order: -3; }
+    html body.dept:not(.home) header#bar nav > #panelToggle { display: flex !important; order: -2; }
+    html body.dept:not(.home) header#bar nav > #phoneMenu { display: flex !important; order: -1; }
+    html body.dept:not(.home).phonemenu header#bar nav > * { display: flex !important; }
+    html body.dept:not(.home) header#bar nav > button, html body.dept:not(.home) header#bar nav .opener, html body.dept:not(.home) header#bar nav #measureBtn, html body.dept:not(.home) header#bar nav #measureClear {
+        width: 100%; min-height: 44px !important; justify-content: center; align-items: center; font-size: 11.5px !important; line-height: 1.15; white-space: normal; text-align: center; padding: 2px 4px !important; margin: 0 !important; }
+    html body.dept:not(.home) header#bar nav > .menu, html body.dept:not(.home) header#bar nav > .measureTool { flex-direction: column; position: static !important; }
+    html body.dept:not(.home) header#bar .drop { position: fixed !important; left: 6px !important; right: 6px !important; width: auto !important; top: calc(var(--bar-h, 56px) + 6px) !important;
+        max-height: calc(100dvh - var(--bar-h, 56px) - 16px) !important; overflow: auto; z-index: 20; }
+    html body.dept:not(.home) header#bar .drop button, html body.dept:not(.home) header#bar .drop a { min-height: 44px; font-size: 15px !important; }
+
+    /* a small map under the bar; the view cube is left out, fingers do that job */
+    html body.dept:not(.home) #map { top: calc(var(--bar-h, 56px) + 8px) !important; bottom: auto !important; left: 8px !important; right: auto !important;
+        width: 120px !important; height: 92px !important; max-width: none !important; max-height: none !important; margin: 0 !important; }
+    html body.dept:not(.home).phonemenu #map { visibility: hidden; }
+    html body.dept:not(.home) #viewCube, html body.dept:not(.home) .vrButton, html body.dept:not(.home) #full { display: none !important; }
+
+    /* Locations: a list that fits the screen */
+    html body.dept:not(.home) #panel { top: calc(var(--bar-h, 56px) + 8px) !important; right: 8px !important; width: min(300px, calc(100vw - 16px)) !important; max-height: calc(100dvh - var(--bar-h, 56px) - 150px) !important; z-index: 6; }
+
+    /* the bottom bar: large buttons, clear of the phone's own gesture strip */
+    html body.dept:not(.home) #dock { left: 6px !important; right: 6px !important; bottom: calc(6px + env(safe-area-inset-bottom)) !important; width: auto !important; max-width: none !important; transform: none !important; justify-content: center; }
+    html body.dept:not(.home) #dock .act { height: 44px !important; flex: 1 1 0; justify-content: center; font-size: 13px !important; padding: 0 6px !important; }
+    html body.dept:not(.home) #caption button, html body.dept:not(.home) #pickerList button { min-height: 44px; min-width: 44px; }
+
+    /* "Choose where to start" in white, so it reads on the navy bar */
+    html body.dept:not(.home) #pickerText { color: #fff !important; }
+
+    /* start card scrolls if the screen is short */
+    html body.dept:not(.home) #start { overflow: auto; }
+}
+
+/* phone on its side: less height, so the bar stays thin and the map smaller */
+@media (max-height: 500px) {
+    html body.dept:not(.home) header#bar a.brand, html body.dept:not(.home) header#bar nav > button, html body.dept:not(.home) header#bar nav .opener { height: 38px; min-height: 38px !important; }
+    html body.dept:not(.home) header#bar nav { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    html body.dept:not(.home) #map { width: 104px !important; height: 74px !important; }
+    html body.dept:not(.home) #start .card { margin: auto; max-height: none; }
+    html body.dept:not(.home) #start .tips, html body.dept:not(.home) #start .brand { display: none !important; }
+}

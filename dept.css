@@ -1,0 +1,106 @@
+/* Department style: a grey top strip, a white header, a deep blue menu bar and a blue card.
+   body.blue is the plain blue look; body.gold is blue with black and gold. */
+body.dept {
+    --blue: linear-gradient(90deg, #2a2950 0%, #1b1e43 100%);
+    --strip: #4b4b4b; --head: #ffffff; --headtext: #2b2b2b; --line: #6b2a12; --edge: rgba(255, 255, 255, .28); --accent: #ffffff;
+    --prgb: 34, 35, 74; --palpha: .94; --pedge: rgba(255, 255, 255, .35); --ptext: #ffffff; --picon: #ffffff;
+    --pbtn: rgba(255, 255, 255, .06); --pactive: #ffffff; --pactivetext: #1f2048; --pshadow: none;
+    font-family: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+}
+body.dept.gold {
+    --strip: #0b0b0d; --head: #121214; --headtext: #f0d99a; --line: #d4a94e; --edge: #d4a94e; --accent: #f0d99a;
+    --pedge: #d4a94e; --ptext: #fdf3d8; --picon: #f0d99a; --pactive: linear-gradient(135deg, #f0d99a, #c9962f); --pactivetext: #141414;
+}
+
+/* ================= your front page in these colours; the layout and names stay ================= */
+body.dept.home { --gold: var(--line); --gold-l: var(--accent); --serif: 'Nunito', 'Segoe UI', system-ui, sans-serif; --line: rgba(255, 255, 255, .25);
+    background: #16183a; color: #fff; font-family: var(--serif); font-size: clamp(12px, .5vw + .75vh, 19px); }
+body.dept.home.blue { --gold: #9a9bd0; --gold-l: #ffffff; }
+body.dept.home.gold { --gold: #d4a94e; --gold-l: #f0d99a; --line: rgba(212, 169, 78, .55); background: #101014; }
+body.dept.home header { background: var(--head); color: var(--headtext); border-bottom: 5px solid transparent; border-image: var(--blue) 1; padding-top: 1.8vh; padding-bottom: 1.8vh; }
+body.dept.home.gold header { border-image: none; border-bottom: 3px solid #d4a94e; }
+body.dept.home header h1 { color: var(--headtext); font-weight: 800; text-transform: uppercase; font-size: 1.45em; }
+body.dept.home header .logo strong { font-weight: 800; }
+body.dept.home .btn, body.dept.home .btn.gold { background: var(--blue); color: var(--accent); border: 2px solid var(--gold); border-radius: 12px; font-weight: 800; font-size: 1.05em; }
+body.dept.home #explorer, body.dept.home #info { background: linear-gradient(180deg, #2a2950 0%, #1b1e43 100%); }
+body.dept.home h2, body.dept.home #info .title h2 { color: var(--accent); font-weight: 800; }
+body.dept.home #info .title p, body.dept.home .about, body.dept.home dd { color: #d5d6ea; }
+body.dept.home #places button.on, body.dept.home #pins button.on { background: var(--pactive); color: var(--pactivetext); }
+body.dept.home #places button.on svg { color: var(--pactivetext); }
+body.dept.home #pins button, body.dept.home .zoom button { background: rgba(34, 35, 74, .94); color: #fff; }
+body.dept.home #pins button.on { background: var(--pactive); color: var(--pactivetext); }
+body.dept.home footer { background: var(--strip); color: var(--accent); }
+body.dept.home dialog { background: #23244a; color: #fff; }
+@media (max-width: 700px) { body.dept.home { font-size: 13px; } body.dept.home header { padding-top: 8px; padding-bottom: 8px; } }
+@media (max-height: 560px) and (min-width: 600px) { body.dept.home { font-size: 11px; } }
+/* ================= the tour page: the same colours on its bars ================= */
+html body.dept:not(.home) header#bar { left: 0 !important; right: 0 !important; top: 0 !important; max-width: none !important; transform: none !important; background: var(--blue) !important; border: 0 !important; border-bottom: 3px solid var(--line) !important; border-radius: 0 !important; }
+html body.dept.blue:not(.home) header#bar { border-bottom: 0 !important; }
+html body.dept:not(.home) header#bar nav button { text-transform: uppercase; font-weight: 700; }
+html body.dept:not(.home) header#bar nav .drop button, html body.dept:not(.home) header#bar nav .drop a { text-transform: none; }
+html body.dept:not(.home) header#bar #heading h1 { font-family: inherit; }
+html body.dept:not(.home) header#bar nav button#interactive { border-color: var(--accent) !important; }
+html body.dept:not(.home) #dock, html body.dept:not(.home) #panel { border-radius: 18px !important; }
+/* text as large as in the screenshot; long names use two lines so none is changed */
+@media (min-width: 701px) {
+    html body.dept:not(.home) header#bar { min-height: clamp(52px, 4.1vw, 82px); }
+    html body.dept:not(.home) header#bar, html body.dept:not(.home) header#bar nav { flex-wrap: nowrap; align-items: center; }
+    html body.dept:not(.home) header#bar nav button { font-size: clamp(11.5px, .95vw, 19px) !important; line-height: 1.2; white-space: normal; text-align: center; min-height: 34px; padding-left: clamp(5px, .5vw, 14px) !important; padding-right: clamp(5px, .5vw, 14px) !important; }
+    html body.dept:not(.home) header#bar nav .drop button, html body.dept:not(.home) header#bar nav .drop a { text-align: left; white-space: nowrap; font-size: clamp(14px, .95vw, 19px) !important; }
+    html body.dept:not(.home) header#bar #heading { max-width: 13vw; }
+    html body.dept:not(.home) header#bar #heading h1 { font-size: clamp(13px, 1.1vw, 22px); white-space: normal; line-height: 1.2; font-weight: 800; }
+}
+@media (max-width: 700px) { html body.dept:not(.home) header#bar nav button { font-size: 12.5px !important; } }
+html body.dept:not(.home) #dock .act, html body.dept:not(.home) #dock #captionText { font-size: clamp(14px, 1vw, 19px) !important; }
+/* the place name is already on the bottom bar; the temple name gets two tidy lines */
+html body.dept:not(.home) header#bar #now { display: none; }
+@media (min-width: 701px) { html body.dept:not(.home) header#bar #heading { max-width: 15vw; } html body.dept:not(.home) header#bar #heading h1 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: clamp(13px, .95vw, 19px); } }
+@media (max-width: 700px) { html body.dept:not(.home) header#bar nav button#interactive, html body.dept:not(.home) header#bar nav button#play { font-size: 11px !important; white-space: normal; line-height: 1.15; min-height: 36px; } }
+
+/* ---------- the start window (and About, Help) in the same blue ---------- */
+html body.dept:not(.home) #start .card, html body.dept:not(.home) #about, html body.dept:not(.home) #help { background: var(--blue) !important; color: #fff !important; border: 2px solid var(--pedge) !important; }
+html body.dept:not(.home) #start .card *, html body.dept:not(.home) #about *, html body.dept:not(.home) #help * { text-shadow: none !important; }
+html body.dept:not(.home) #start h2, html body.dept:not(.home) #about h2, html body.dept:not(.home) #help h2 { color: var(--accent) !important; -webkit-text-fill-color: var(--accent) !important; }
+html body.dept:not(.home) #start p, html body.dept:not(.home) #start a, html body.dept:not(.home) #about p, html body.dept:not(.home) #about li, html body.dept:not(.home) #help p, html body.dept:not(.home) #help li, html body.dept:not(.home) #help b { color: #e4e5f4 !important; -webkit-text-fill-color: #e4e5f4 !important; }
+html body.dept:not(.home) #start .eyebrow { color: var(--accent) !important; -webkit-text-fill-color: var(--accent) !important; }
+html body.dept:not(.home) #start .brand, html body.dept:not(.home) #about .brand { background: rgba(255, 255, 255, .1) !important; border: 1px solid var(--pedge) !important; color: var(--accent) !important; }
+html body.dept:not(.home) #start .tips li { background: rgba(255, 255, 255, .08) !important; border: 1px solid var(--pedge) !important; color: #e4e5f4 !important; }
+html body.dept:not(.home) #start .tips b { color: var(--accent) !important; }
+html body.dept:not(.home) #start button, html body.dept:not(.home) #start select, html body.dept:not(.home) #about button, html body.dept:not(.home) #help button { background: rgba(255, 255, 255, .08) !important; border: 1px solid var(--pedge) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html body.dept:not(.home) #start select option { background: #1b1e43; color: #fff; }
+html body.dept:not(.home) #start button#go { background: var(--pactive) !important; color: var(--pactivetext) !important; -webkit-text-fill-color: var(--pactivetext) !important; border: 2px solid var(--pedge) !important; font-weight: 800; }
+html body.dept:not(.home) #start button:disabled { opacity: .55; }
+
+/* ---------- CEO: the blue a bit lighter, and 20% see-through ---------- */
+body.dept { --blue: linear-gradient(90deg, rgba(58, 58, 112, .8) 0%, rgba(40, 46, 100, .8) 100%); --prgb: 50, 52, 108; --palpha: .8; }
+/* menus and the Locations list are read closely: same 20%, never more */
+html body.dept:not(.home) header#bar .drop, html body.dept:not(.home) #panel { background: rgba(50, 52, 108, .8) !important; }
+/* the front page shows the temple faintly behind its see-through panels */
+body.dept.home { background: #2a2d5c center / cover no-repeat fixed; }
+body.dept.home.gold { background-color: #101014; }
+body.dept.home #explorer, body.dept.home #info { background: var(--blue); }
+body.dept.home main { background: transparent; }
+body.dept.home footer { background: rgba(75, 75, 75, .8); }
+body.dept.home.gold footer { background: rgba(11, 11, 13, .8); }
+body.dept.home.blue header { background: rgba(255, 255, 255, .8); }
+body.dept.home.gold header { background: rgba(18, 18, 20, .8); }
+body.dept.home #pins button, body.dept.home .zoom button { background: rgba(50, 52, 108, .8); }
+body.dept.home #pins button.on { background: var(--pactive); }
+
+/* ---------- the exact blue of the CEO picture (#29294a to #1b1d43), still 20% see-through.
+   The base is darker, so that with the temple showing through it looks like the picture. ---------- */
+body.dept { --blue: linear-gradient(90deg, rgba(17, 17, 58, .8) 0%, rgba(3, 7, 52, .8) 100%); --prgb: 12, 14, 56; --palpha: .8; }
+html body.dept:not(.home) header#bar .drop, html body.dept:not(.home) #panel { background: rgba(12, 14, 56, .8) !important; }
+body.dept.home.blue { background-color: #22234a; }
+body.dept.home #pins button, body.dept.home .zoom button { background: rgba(12, 14, 56, .8); }
+body.dept.home #pins button.on { background: var(--pactive); }
+
+/* ---------- the navy of everoze.com, #181b44, 20% see-through ---------- */
+body.dept { --blue: linear-gradient(90deg, rgba(24, 27, 68, .8) 0%, rgba(24, 27, 68, .8) 100%); --prgb: 24, 27, 68; --palpha: .8; }
+body.dept.blue { --pactivetext: #181b44; }
+html body.dept:not(.home) header#bar .drop, html body.dept:not(.home) #panel { background: rgba(24, 27, 68, .8) !important; }
+html body.dept:not(.home) #start select option { background: #181b44; }
+body.dept.home.blue { background-color: #181b44; }
+body.dept.home #pins button, body.dept.home .zoom button { background: rgba(24, 27, 68, .8); }
+body.dept.home #pins button.on { background: var(--pactive); }
+body.dept.home dialog { background: #181b44; }
